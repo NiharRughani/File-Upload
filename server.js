@@ -10,12 +10,12 @@ const port = 1000;
 cloudinary.config({
   cloud_name: "djz3bp99j",
   api_key: "535467453525159",
-  api_secret: "dSvOKjjxBywi40QCB1HYxGZz9X0", //
+  api_secret: "<process.env.ApiSecret>", // Please Insert Your Own Api Secret
 });
 
 mongoose
   .connect(
-    "mongodb+srv://niharrughani30_db_user:database1@cluster0.immgjwi.mongodb.net/",
+    "process.env.DBURL",//please enter your database link here
     { dbname: "Nodejs_course_mastery" },
   )
   .then(() => console.log("MongoDb Connected..!"))
@@ -60,3 +60,4 @@ app.post("/upload", upload.single("file"), async (req, res) => {
 app.listen(port, () => {
   console.log(`server is running on http://localhost:${port}`);
 });
+
