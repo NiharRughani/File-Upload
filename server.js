@@ -8,9 +8,9 @@ import { File } from "./models/FileHandle.js";
 const port = 1000;
 
 cloudinary.config({
-  cloud_name: "djz3bp99j",
-  api_key: "535467453525159",
-  api_secret: "<process.env.ApiSecret>", // Please Insert Your Own Api Secret
+  cloud_name: "<process.env.cloud_name">,// Please Insert Your Own cloud name
+  api_key: "<process.env.ApiKey">,   // Please Insert Your Own Api key
+  api_secret: "<process.env.ApiSecret>", // Please Insert Your Own Api secret
 });
 
 mongoose
@@ -60,4 +60,5 @@ app.post("/upload", upload.single("file"), async (req, res) => {
 app.listen(port, () => {
   console.log(`server is running on http://localhost:${port}`);
 });
+
 
